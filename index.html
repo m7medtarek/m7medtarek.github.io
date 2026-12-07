@@ -5400,7 +5400,10 @@ closeV=function(){md.classList.remove("on");mf.src="about:blank";mv.pause();mv.r
     var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});
   };
   if(vid)vid.addEventListener("loadedmetadata",function(){
-    if(vid.videoWidth&&vid.videoHeight&&mdF)mdF.style.aspectRatio=String(vid.videoWidth/vid.videoHeight);
+    if(!vid.videoWidth||!vid.videoHeight)return;
+    var r=vid.videoWidth/vid.videoHeight,mdB=document.querySelector(".md-b");
+    if(mdF)mdF.style.aspectRatio=String(r);
+    if(mdB)mdB.style.maxWidth=r<1?"calc(75vh * "+r.toFixed(4)+")":"";
   });
   /* hero billboard: play the real 4K render, muted, no sound button needed */
   var bbv=document.getElementById("bbv"),bbs=document.getElementById("bbs");
